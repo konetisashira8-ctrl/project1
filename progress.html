@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusRead - Progress Tracker Demo</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="progress.css">
+</head>
+<body class="theme-light">
+    <!-- Fixed Reading Progress Bar at the top -->
+    <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progress-bar"></div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="navbar-header">
+        <div class="navbar-content">
+            <a href="index.html" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>Exit Demo</span>
+            </a>
+            <div class="theme-toggle-row">
+                <button class="theme-toggle-btn active" data-theme="theme-light" title="Light Theme">Light</button>
+                <button class="theme-toggle-btn sepia" data-theme="theme-sepia" title="Sepia Theme">Sepia</button>
+                <button class="theme-toggle-btn dark" data-theme="theme-dark" title="Dark Theme">Dark</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Reading Layout -->
+    <main class="reading-viewport">
+        <article class="reading-column font-serif" id="reading-article">
+            <header class="article-header">
+                <div class="article-category">COGNITIVE PSYCHOLOGY</div>
+                <h1 class="article-title">The Attention Economy: Reclaiming Focus in the Age of Noise</h1>
+                <div class="article-byline">
+                    <span>By Dr. Sarah Jenkins</span>
+                    <span class="bullet">&bull;</span>
+                    <span>July 14, 2026</span>
+                </div>
+            </header>
+
+            <section class="article-body">
+                <p class="lead">In the modern digital landscape, information is infinite, but human attention remains strictly finite. This imbalance has birthed the "Attention Economy"—a marketplace where your focus is the primary commodity.</p>
+
+                <p>Coined by social scientist Herbert A. Simon, the concept states that a wealth of information creates a poverty of attention. In this marketplace, technology platforms, advertisements, and content publishers compete aggressively for your screens, utilizing designs specifically engineered to trigger dopamine releases and capture your gaze.</p>
+
+                <h2>The Cost of Context Switching</h2>
+                <p>Every time you look away from your book or article to answer a notification, read an ad, or click a sidebar, you incur a "context-switching cost." This is the cognitive friction of shifting focus from one task to another.</p>
+                
+                <p>Studies show that it takes an average of 23 minutes and 15 seconds to return to a deep focus state after a single interruption. Even micro-distractions—like a flashing ad banner on a webpage—drain mental bandwidth. Your brain has to expend energy sorting the ad, deciding it is irrelevant, and choosing to ignore it. Over an hour of reading, these tiny choices compile, leaving you mentally fatigued and reducing retention.</p>
+
+                <blockquote>
+                    "Attention is the rarest and purest form of generosity. When we give our attention to an article, we are investing our limited time. The environment should respect that investment."
+                </blockquote>
+
+                <h2>Scientific Reading Mechanics</h2>
+                <p>When you read, your eyes do not move smoothly across the page. Instead, they perform small jumps called **saccades**, interspersed with brief moments of rest called **fixations**. It is during fixations that your brain actually processes the words.</p>
+
+                <p>Cluttered layouts disrupt these delicate visual fixations. Flashing banners, animated graphics, and auto-play sidebars pull your saccadic movements away from the sentence path. This causes your eyes to double-back (regressions), increasing physical eye strain and lowering overall reading speeds.</p>
+
+                <h2>How Custom Interfaces Promote Flow</h2>
+                <p>A distraction-free interface solves this by optimizing the environmental layout. By tailoring page widths to match visual spans (ideally between 55 to 75 characters per line), and using high-contrast, warm backgrounds like sepia, we reduce the efforts required for fixations. This lets readers enter a flow state, where learning becomes faster and retention peaks.</p>
+
+                <h2>Tools of Reclaiming Focus</h2>
+                <p>reclaiming focus requires conscious tool adoption. By utilizing content parsers, adblockers, and clean reading applications like FocusRead, students are reports to read 50% faster. More importantly, they finish reading articles with a calm, refreshed mind, ready to apply what they have learned.</p>
+
+                <h2>Conclusion</h2>
+                <p>Your attention is your most valuable resource. Respect it by selecting reading layout systems that remove the noise, support your visual mechanics, and allow you to read smarter, not harder.</p>
+            </section>
+        </article>
+    </main>
+
+    <!-- Floating Reading Progress Capsule (Fixed at bottom center) -->
+    <div class="progress-capsule" id="progress-capsule">
+        <div class="capsule-content" id="capsule-normal-state">
+            <span class="percentage-display" id="progress-percent">0% read</span>
+            <span class="separator">&bull;</span>
+            <span class="time-display" id="progress-time-remaining">5 min left</span>
+        </div>
+        <div class="capsule-complete-state" id="capsule-complete-state" style="display: none;">
+            <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span class="complete-message">Finished! Thanks for reading.</span>
+        </div>
+    </div>
+
+    <!-- API Integration Helper -->
+    <script src="api.js"></script>
+    <!-- Script file -->
+    <script src="progress.js"></script>
+</body>
+</html>

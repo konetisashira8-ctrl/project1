@@ -1,0 +1,579 @@
+/* ==========================================
+   Appearance Settings Drawer Stylesheet
+   ========================================== */
+
+/* Design Tokens & Variables */
+:root {
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-drawer: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    
+    --font-heading: 'Outfit', sans-serif;
+    --font-body-sans: 'Inter', sans-serif;
+    --font-body-serif: 'Playfair Display', Georgia, serif;
+    --font-body-mono: 'JetBrains Mono', monospace;
+    --font-body-lexend: 'Lexend', sans-serif;
+}
+
+/* Theme Profiles */
+.theme-light {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-light: #94a3b8;
+    
+    --accent-color: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-light: #eff6ff;
+    
+    --border-color: #e2e8f0;
+    --card-bg-inset: #f8fafc;
+    --card-bg: #ffffff;
+    
+    --drawer-shadow: -10px 0 30px rgba(15, 23, 42, 0.05);
+    --backdrop-bg: rgba(15, 23, 42, 0.3);
+}
+
+.theme-sepia {
+    --bg-primary: #fcf6e8;
+    --bg-secondary: #f5edd6;
+    --text-primary: #433422;
+    --text-secondary: #6e5d4f;
+    --text-light: #a29182;
+    
+    --accent-color: #c27d38;
+    --accent-hover: #a36526;
+    --accent-light: #fdfaf2;
+    
+    --border-color: #ecdab9;
+    --card-bg-inset: #f5edd6;
+    --card-bg: #fcf6e8;
+    
+    --drawer-shadow: -10px 0 30px rgba(67, 52, 34, 0.12);
+    --backdrop-bg: rgba(67, 52, 34, 0.35);
+}
+
+.theme-dark {
+    --bg-primary: #121214;
+    --bg-secondary: #1a1a1d;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-light: #4b5563;
+    
+    --accent-color: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e1e24;
+    
+    --border-color: #27272a;
+    --card-bg-inset: #1a1a1d;
+    --card-bg: #121214;
+    
+    --drawer-shadow: -10px 0 35px rgba(0, 0, 0, 0.6);
+    --backdrop-bg: rgba(0, 0, 0, 0.6);
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body-sans);
+    line-height: 1.6;
+    transition: background-color var(--transition-normal), color var(--transition-normal);
+    overflow-x: hidden;
+}
+
+/* Reading Progress Indicator */
+.progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: transparent;
+    z-index: 1000;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background-color: var(--accent-color);
+    transition: width 0.1s ease, background-color var(--transition-normal);
+}
+
+/* Navigation Header bar */
+.navbar-header {
+    width: 100%;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--bg-primary);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.navbar-content {
+    max-width: 1200px;
+    height: 70px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.menu-aa-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: var(--card-bg-inset);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: var(--transition-fast);
+}
+
+.menu-aa-btn:hover {
+    border-color: var(--text-secondary);
+    background-color: var(--border-color);
+}
+
+.aa-icon {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* Reading Viewport & Column */
+.reading-viewport {
+    width: 100%;
+    padding: 60px 24px 120px 24px;
+    display: flex;
+    justify-content: center;
+}
+
+.reading-column {
+    width: 100%;
+    transition: max-width var(--transition-normal), font-size var(--transition-normal), line-height var(--transition-normal);
+}
+
+/* Typography styles inside content */
+.font-serif { font-family: var(--font-body-serif); }
+.font-sans { font-family: var(--font-body-sans); }
+.font-mono { font-family: var(--font-body-mono); }
+.font-lexend { font-family: var(--font-body-lexend); }
+
+.article-header {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 24px;
+    margin-bottom: 40px;
+    transition: border-color var(--transition-normal);
+}
+
+.article-category {
+    font-family: var(--font-body-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent-color);
+    margin-bottom: 12px;
+}
+
+.article-title {
+    font-family: var(--font-heading);
+    font-size: 2.5em;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+}
+
+.article-byline {
+    font-family: var(--font-body-sans);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.article-body p {
+    margin-bottom: 24px;
+}
+
+.article-body p.lead {
+    font-size: 1.2em;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    opacity: 0.95;
+}
+
+.article-body h2 {
+    font-family: var(--font-heading);
+    font-size: 1.6em;
+    font-weight: 700;
+    margin-top: 40px;
+    margin-bottom: 18px;
+}
+
+.article-body blockquote {
+    border-left: 4px solid var(--accent-color);
+    padding: 16px 20px;
+    margin: 32px 0;
+    font-style: italic;
+    background-color: var(--card-bg-inset);
+    border-radius: 0 8px 8px 0;
+    transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.article-body ul {
+    margin-bottom: 24px;
+    padding-left: 20px;
+}
+
+.article-body li {
+    margin-bottom: 8px;
+}
+
+/* ==========================================
+   Backdrop Overlay
+   ========================================== */
+.drawer-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--backdrop-bg);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 998;
+    transition: opacity var(--transition-normal);
+}
+
+.drawer-backdrop.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ==========================================
+   Appearance Settings Drawer Container
+   ========================================== */
+.settings-drawer {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100vh;
+    background-color: var(--bg-primary);
+    border-left: 1px solid var(--border-color);
+    box-shadow: var(--drawer-shadow);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    transition: right var(--transition-drawer), background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.settings-drawer.open {
+    right: 0;
+}
+
+/* Drawer Header */
+.drawer-header {
+    height: 70px;
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: border-color var(--transition-normal);
+}
+
+.drawer-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.close-drawer-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    outline: none;
+    background-color: var(--card-bg-inset);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+}
+
+.close-drawer-btn:hover {
+    background-color: var(--border-color);
+}
+
+/* Drawer Content Scrollable Area */
+.drawer-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ==========================================
+   Rounded Cards Design Aesthetic
+   ========================================== */
+.settings-card {
+    background-color: var(--card-bg-inset);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px 20px;
+    transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.card-label {
+    font-family: var(--font-body-sans);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+}
+
+.card-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.card-label-row .card-label {
+    margin-bottom: 0;
+}
+
+.value-display {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    font-family: var(--font-body-sans);
+}
+
+/* ==========================================
+   Theme Option Cards
+   ========================================== */
+.theme-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.drawer-theme-btn {
+    border: 2px solid var(--border-color);
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 12px 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition-fast);
+}
+
+.drawer-theme-btn.light { --preview-bg: #ffffff; --preview-text: #1a1a1a; }
+.drawer-theme-btn.sepia { --preview-bg: #fcf6e8; --preview-text: #433422; }
+.drawer-theme-btn.dark { --preview-bg: #121214; --preview-text: #e2e8f0; }
+
+.drawer-theme-btn .theme-preview {
+    width: 44px;
+    height: 28px;
+    border-radius: 4px;
+    background-color: var(--preview-bg);
+    color: var(--preview-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.75rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.drawer-theme-btn .theme-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.drawer-theme-btn:hover {
+    border-color: var(--text-light);
+}
+
+.drawer-theme-btn.active {
+    border-color: var(--accent-color);
+    background-color: var(--accent-light);
+}
+
+/* ==========================================
+   Font Select Dropdown Control
+   ========================================== */
+.select-container {
+    position: relative;
+    width: 100%;
+}
+
+.font-select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: var(--font-body-sans);
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    transition: var(--transition-fast);
+}
+
+.font-select:focus {
+    border-color: var(--accent-color);
+}
+
+.select-arrow {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+/* ==========================================
+   Range Slider Controls styling
+   ========================================== */
+.slider-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.slider-icon-left, .slider-icon-right {
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.slider-icon-left { font-size: 0.8rem; }
+.slider-icon-right { font-size: 1.2rem; }
+
+.slider-icon-left-svg, .slider-icon-right-svg {
+    color: var(--text-secondary);
+}
+
+.range-slider {
+    flex-grow: 1;
+    appearance: none;
+    -webkit-appearance: none;
+    height: 4px;
+    background: var(--border-color);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+    transition: background-color var(--transition-normal);
+}
+
+/* Range slider track highlight logic handled in JS, standard styling: */
+.range-slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color var(--transition-normal);
+}
+
+.range-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+}
+
+.range-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    border: none;
+    transition: transform 0.1s ease, background-color var(--transition-normal);
+}
+
+.range-slider::-moz-range-thumb:hover {
+    transform: scale(1.15);
+}
+
+/* Drawer Footer Reset Control */
+.drawer-footer {
+    padding: 20px 24px;
+    border-top: 1px solid var(--border-color);
+    transition: border-color var(--transition-normal);
+}
+
+.reset-drawer-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px dashed var(--text-light);
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.reset-drawer-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    background-color: var(--accent-light);
+}
+
+/* Drawer Media Query Responsiveness */
+@media (max-width: 576px) {
+    .settings-drawer {
+        width: 100vw;
+        right: -100vw;
+    }
+}

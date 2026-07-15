@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusRead - Read Smarter, Not Harder</title>
+    <meta name="description" content="Transform any webpage into a clean, distraction-free reading experience. Customize themes, adjust font sizes, and track reading progress.">
+    <!-- Open Graph tags for social previews -->
+    <meta property="og:title" content="FocusRead - Read Smarter, Not Harder">
+    <meta property="og:description" content="Transform any webpage into a clean, distraction-free reading experience.">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts: Outfit and Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="main-navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" id="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-icon">
+                    <path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 8V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 16H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Focus<span class="highlight">Read</span></span>
+            </a>
+            
+            <button class="menu-toggle" id="menu-toggle-btn" aria-label="Toggle Navigation Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <ul class="nav-links" id="nav-menu">
+                <li><a href="#features" class="nav-link" id="link-features">Features</a></li>
+                <li><a href="#about" class="nav-link" id="link-about">About</a></li>
+                <li><a href="reader.html" class="nav-link" id="link-reader">Reader Mode</a></li>
+                <li><a href="drawer.html" class="nav-link" id="link-drawer">Settings Drawer</a></li>
+                <li><a href="progress.html" class="nav-link" id="link-progress">Scroll Tracker</a></li>
+                <li id="nav-auth-item"><button class="login-btn" id="link-login" onclick="document.getElementById('login-modal').classList.add('open')">Login</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero-section">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="badge animate-fade-in">Educational Web Reader</div>
+                    <h1 class="hero-title animate-slide-up">Read Smarter, <br><span class="gradient-text">Not Harder</span></h1>
+                    <p class="hero-subtitle animate-slide-up-delay">Transform any webpage into a clean distraction-free reading experience.</p>
+                    
+                    <!-- URL Input Box -->
+                    <form class="url-form animate-slide-up-more" id="url-submit-form" onsubmit="event.preventDefault();">
+                        <div class="input-wrapper">
+                            <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                            <input type="url" id="url-input" placeholder="Paste article or webpage URL here..." required>
+                        </div>
+                        <button type="submit" class="primary-btn" id="read-btn">
+                            <span>Read Now</span>
+                            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </form>
+                    <p class="input-hint">Try pasting any article link, or just click "Read Now" to test our demo!</p>
+                </div>
+                
+                <div class="hero-image-wrapper animate-fade-in-delay">
+                    <div class="illustration-card">
+                        <img src="assets/illustration.png" alt="Student reading peacefully in a clean distraction-free setting" class="hero-illustration" id="hero-img">
+                        <!-- Decorative floating badges to wow the user -->
+                        <div class="floating-badge badge-ads">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg>
+                            <span>No Ads</span>
+                        </div>
+                        <div class="floating-badge badge-time">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            <span>Save 50% Time</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reading History Section -->
+        <section class="history-section" id="reading-history-section" style="display: none;">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title">Resume Reading</h2>
+                    <p class="section-subtitle">Pick up right where you left off. Here are your recently read articles synced with your account.</p>
+                </div>
+                <div class="history-grid" id="history-grid">
+                    <!-- Dynamic history cards loaded from MongoDB -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title">Designed for Deeper Focus</h2>
+                    <p class="section-subtitle">We remove the clutter so you can focus on absorbing information, learning faster, and enjoying reading again.</p>
+                </div>
+                
+                <div class="features-grid">
+                    <!-- Feature Card 1 -->
+                    <div class="feature-card" id="feat-distraction-free">
+                        <div class="feature-icon-wrapper">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feature-icon">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="9" y1="3" x2="9" y2="21"></line>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Distraction-Free Reading</h3>
+                        <p class="feature-desc">Automatically strips away ads, cookie banners, tracker scripts, sidebars, and confusing layouts, leaving only clean text and images.</p>
+                    </div>
+
+                    <!-- Feature Card 2 -->
+                    <div class="feature-card" id="feat-custom-themes">
+                        <div class="feature-icon-wrapper">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feature-icon">
+                                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"></path>
+                                <path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path>
+                                <line x1="12" y1="2" x2="12" y2="4"></line>
+                                <line x1="12" y1="20" x2="12" y2="22"></line>
+                                <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+                                <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+                                <line x1="2" y1="12" x2="4" y2="12"></line>
+                                <line x1="20" y1="12" x2="22" y2="12"></line>
+                                <line x1="6.34" y1="17.66" x2="4.93" y2="19.07"></line>
+                                <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"></line>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Custom Themes</h3>
+                        <p class="feature-desc">Adjust font sizes, choose beautiful serif or sans-serif typography, and pick background palettes like Warm Sepia, Soft Light, or Dark Mode to suit your eyes.</p>
+                    </div>
+
+                    <!-- Feature Card 3 -->
+                    <div class="feature-card" id="feat-reading-progress">
+                        <div class="feature-icon-wrapper">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feature-icon">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Reading Progress</h3>
+                        <p class="feature-desc">Interactive page progress indicators help you visualize how far you've come, estimate time remaining, and save your place for later study sessions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="section-container">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <div class="badge">Our Mission</div>
+                        <h2 class="about-title">Why We Built FocusRead</h2>
+                        <p>In today's digital learning landscape, students and educators are constantly bombarded with intrusive ads, screen glare, auto-play videos, and layouts that trigger cognitive fatigue. FocusRead was born from a simple idea: <strong>reading on the web should feel as calm and natural as reading a book.</strong></p>
+                        <p>We leverage clean parsing logic to extract primary article text, styling it dynamically to enhance readability. By creating an atmosphere that promotes focus, we help students improve reading comprehension, retain details, and complete research faster.</p>
+                        <div class="stats-row">
+                            <div class="stat-item">
+                                <span class="stat-num">50%</span>
+                                <span class="stat-label">Faster Reading Speed</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-num">0%</span>
+                                <span class="stat-label">Advertisements & Trackers</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-interactive-preview">
+                        <!-- Tiny mock card for custom themes visual check -->
+                        <div class="mini-theme-card">
+                            <div class="card-dots">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <h4 class="mini-title">Theme Visualizer</h4>
+                            <p class="mini-sample-text">"Reading is the key that unlocks a world of endless imagination and knowledge."</p>
+                            <div class="theme-picker-row">
+                                <button class="theme-btn active" data-mini-theme="light" aria-label="Light theme demo"></button>
+                                <button class="theme-btn sepia" data-mini-theme="sepia" aria-label="Sepia theme demo"></button>
+                                <button class="theme-btn dark" data-mini-theme="dark" aria-label="Dark theme demo"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                        <path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke-width="2"/>
+                        <path d="M12 8V12" stroke-width="2"/>
+                        <path d="M12 16H12.01" stroke-width="2"/>
+                    </svg>
+                    <span>Focus<span class="highlight">Read</span></span>
+                </a>
+                <p class="footer-tagline">Simplifying web learning, one page at a time.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 FocusRead. Made with love for better education.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Reader Mode Overlay (Simulator) -->
+    <div class="reader-overlay" id="reader-overlay" style="display: none;">
+        <!-- Animated Reader Loading Screen -->
+        <div class="reader-loader" id="reader-loader" style="display: flex;">
+            <div class="loader-content">
+                <div class="loader-illustration-wrapper">
+                    <img src="assets/loading_illustration.png" alt="Focusing pages illustration" class="loader-illustration">
+                </div>
+                <div class="loader-progress-ring-container">
+                    <svg width="72" height="72">
+                        <circle class="loader-ring-circle loader-ring-bg" stroke-width="5" fill="transparent" r="31" cx="36" cy="36"/>
+                        <circle class="loader-ring-circle loader-ring-bar" id="loader-progress-bar" stroke-width="5" fill="transparent" r="31" cx="36" cy="36"/>
+                    </svg>
+                    <div class="loader-percentage" id="loader-percentage-label">0%</div>
+                </div>
+                <h3 class="loader-title" id="loader-status-title">Optimizing View</h3>
+                <p class="loader-subtitle" id="loader-status-desc">Parsing content to build your custom reading layout...</p>
+                
+                <div class="loader-steps">
+                    <div class="loader-step active" id="l-step-1">
+                        <span class="loader-step-indicator" id="l-ind-1"><div class="spinner"></div></span>
+                        <span class="loader-step-label">Extracting Content</span>
+                    </div>
+                    <div class="loader-step" id="l-step-2">
+                        <span class="loader-step-indicator" id="l-ind-2">2</span>
+                        <span class="loader-step-label">Removing Ads</span>
+                    </div>
+                    <div class="loader-step" id="l-step-3">
+                        <span class="loader-step-indicator" id="l-ind-3">3</span>
+                        <span class="loader-step-label">Preparing Reader</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Toolbar -->
+        <div class="reader-toolbar" id="reader-toolbar" style="display: none;">
+            <div class="toolbar-left">
+                <button class="close-btn" id="close-reader" aria-label="Close Reader Mode">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                    <span>Close</span>
+                </button>
+                <div class="reader-source-info">
+                    <span class="source-domain" id="reader-domain">wikipedia.org</span>
+                </div>
+            </div>
+            
+            <div class="toolbar-center">
+                <!-- Theme Selectors -->
+                <div class="setting-group theme-selector">
+                    <button class="control-btn theme-opt active" id="theme-light" data-theme="theme-light" title="Light Theme">A</button>
+                    <button class="control-btn theme-opt sepia" id="theme-sepia" data-theme="theme-sepia" title="Sepia Theme">A</button>
+                    <button class="control-btn theme-opt dark" id="theme-dark" data-theme="theme-dark" title="Dark Theme">A</button>
+                </div>
+                
+                <span class="toolbar-divider"></span>
+                
+                <!-- Font Selectors -->
+                <div class="setting-group font-selector">
+                    <button class="control-btn font-opt active" id="font-serif" data-font="font-serif">Serif</button>
+                    <button class="control-btn font-opt" id="font-sans" data-font="font-sans">Sans</button>
+                </div>
+                
+                <span class="toolbar-divider"></span>
+
+                <!-- Font Size Selectors -->
+                <div class="setting-group size-selector">
+                    <button class="control-btn" id="size-decrease" title="Decrease Font Size" aria-label="Decrease Font Size">A-</button>
+                    <button class="control-btn" id="size-increase" title="Increase Font Size" aria-label="Increase Font Size">A+</button>
+                </div>
+            </div>
+            
+            <div class="toolbar-right">
+                <div class="reading-time-est" id="reading-time">3 min read</div>
+            </div>
+        </div>
+        
+        <!-- Reading Progress Bar -->
+        <div class="progress-bar-container" id="reader-progress-container" style="display: none;">
+            <div class="progress-bar" id="progress-indicator"></div>
+        </div>
+
+        <!-- Reader Main Document View -->
+        <div class="reader-viewport" id="reader-viewport" style="display: none;">
+            <article class="reader-article font-serif" id="reader-article-content">
+                <header class="article-header">
+                    <h1 class="article-title" id="reader-title">The Psychology of Focus: How Deep Work Shapes Learning</h1>
+                    <div class="article-meta">
+                        <span>Reading from: <a href="#" id="reader-source-link" target="_blank">https://wikipedia.org/wiki/Attention</a></span>
+                        <span class="dot-separator">&bull;</span>
+                        <span>Estimated reading time: ~3 mins</span>
+                    </div>
+                </header>
+                
+                <div class="article-body">
+                    <p class="lead">Focus is not just a state of mind; it is a neurological pathway that can be cultivated and perfected. In an era dominated by notifications, sidebars, and clickbait, our capacity for deep concentration is facing an unprecedented challenge.</p>
+                    
+                    <p>When you read a website cluttered with banner ads, interactive animations, and persistent video overlays, your brain is forced to perform a process called "filtering." Filtering requires cognitive energy. Every time a new element pops up on screen, your brain must evaluate whether this element is a threat, a distraction, or relevant. Even if you don't click the ad, your brain has expended energy deciding not to click it. This is why reading on the modern web can leave you feeling mentally exhausted.</p>
+
+                    <h2>The Concept of Deep Work</h2>
+                    <p>Cal Newport, a computer science professor and author, coined the term <em>"Deep Work"</em> to describe professional activities performed in a state of distraction-free concentration that push your cognitive capabilities to their limit. These efforts create new value, improve your skill, and are hard to replicate.</p>
+                    
+                    <blockquote>
+                        "To learn requires focus. If you are constantly switching contexts, you leave attention residue, making it impossible to perform at peak cognitive capacity."
+                    </blockquote>
+
+                    <p>When you clean up the screen, your cognitive load decreases immediately. FocusRead strips away these non-essential HTML components, leaving only the primary content. This enables you to enter the flow state much faster and stay there longer.</p>
+
+                    <h2>Customizing Your Environment</h2>
+                    <p>Not everyone reads the same way. Scientific research shows that different environments suit different tasks and physiological traits:</p>
+                    <ul>
+                        <li><strong>Sepia Theme:</strong> Best for long-term reading in moderate lighting conditions. It reduces blue light emission and screen glare, mimicking the natural warmth of book pages.</li>
+                        <li><strong>Dark Theme:</strong> Ideal for night-time reading or low-light conditions, preventing eye strain and minimizing sleep disruption.</li>
+                        <li><strong>Serif Typography:</strong> Recommended for extended prose, as the small embellishments (serifs) guide the eye along the lines of text.</li>
+                        <li><strong>Sans Typography:</strong> Modern clean aesthetic that is highly legible and optimal for skimming or reading technical manuals.</li>
+                    </ul>
+
+                    <h2>Conclusion</h2>
+                    <p>By leveraging educational reader tools like FocusRead, students report a 50% increase in reading speed, along with improved retention. Read smarter, not harder, and let your mind focus on what truly matters: learning.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="login-modal-overlay" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="login-modal-card">
+            <!-- Close Button -->
+            <button class="modal-close-btn" id="modal-close-btn" aria-label="Close login dialog">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+
+            <!-- Brand Logo -->
+            <div class="modal-brand">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21C16.97 21 21 16.97 21 12S16.97 3 12 3 3 7.03 3 12s4.03 9 9 9z"/>
+                    <path d="M12 8v4"/><path d="M12 16h.01"/>
+                </svg>
+                <span class="modal-brand-name">Focus<span>Read</span></span>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="modal-tabs">
+                <button class="modal-tab active" id="tab-login" data-tab="login">Login</button>
+                <button class="modal-tab" id="tab-signup" data-tab="signup">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form class="modal-form active" id="form-login" onsubmit="handleLogin(event)" novalidate>
+                <div class="form-group">
+                    <label for="login-email">Email address</label>
+                    <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">
+                        <span>Password</span>
+                        <a href="#" class="forgot-link" tabindex="-1">Forgot password?</a>
+                    </label>
+                    <div class="password-wrapper">
+                        <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password">
+                        <button type="button" class="toggle-pw" aria-label="Toggle password visibility" onclick="togglePassword('login-password', this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                </div>
+                <p class="form-error" id="login-error" style="display:none"></p>
+                <button type="submit" class="modal-submit-btn">
+                    <span>Login</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+                <div class="modal-divider"><span>or</span></div>
+                <button type="button" class="modal-demo-btn" onclick="handleDemoLogin()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    Try Demo — no account needed
+                </button>
+            </form>
+
+            <!-- Sign Up Form -->
+            <form class="modal-form" id="form-signup" onsubmit="handleSignup(event)" novalidate>
+                <div class="form-group">
+                    <label for="signup-name">Full name</label>
+                    <input type="text" id="signup-name" placeholder="Jane Doe" autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email address</label>
+                    <input type="email" id="signup-email" placeholder="you@example.com" autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="signup-password" placeholder="Min. 8 characters" autocomplete="new-password">
+                        <button type="button" class="toggle-pw" aria-label="Toggle password visibility" onclick="togglePassword('signup-password', this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                    <div class="pw-strength" id="pw-strength"><div class="pw-strength-bar" id="pw-strength-bar"></div></div>
+                    <span class="pw-strength-label" id="pw-strength-label"></span>
+                </div>
+                <p class="form-error" id="signup-error" style="display:none"></p>
+                <button type="submit" class="modal-submit-btn">Create Account</button>
+            </form>
+
+            <!-- Success State -->
+            <div class="modal-success" id="modal-success" style="display:none">
+                <div class="success-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <h3 id="success-title">Welcome back!</h3>
+                <p id="success-subtitle">Taking you to the reader...</p>
+                <div class="success-spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Integration Helper -->
+    <script src="api.js"></script>
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
